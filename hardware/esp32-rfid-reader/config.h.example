@@ -1,0 +1,31 @@
+/*
+ * Configuration File for ESP32 RFID Reader
+ * 
+ * Copy this file to config.h and update with your settings
+ * DO NOT commit config.h to version control (it contains sensitive data)
+ */
+
+#ifndef CONFIG_H
+#define CONFIG_H
+
+// WiFi Credentials
+#define WIFI_SSID "YOUR_WIFI_SSID"
+#define WIFI_PASSWORD "YOUR_WIFI_PASSWORD"
+
+// Server Configuration
+// For local development (ESP32 and server on same network):
+#define SERVER_URL "http://192.168.1.100:3000/api/certificates/verify/"
+// Replace 192.168.1.100 with your computer's IP address
+
+// For production (if you have a domain):
+// #define SERVER_URL "https://yourdomain.com/api/certificates/verify/"
+
+// RFID Reader Pins (RC522)
+#define RFID_SS_PIN 5   // SDA pin (default: GPIO 5)
+#define RFID_RST_PIN 4  // RST pin (default: GPIO 4)
+
+// Timing Configuration
+#define READ_INTERVAL 2000  // Minimum time between reads (milliseconds)
+
+#endif
+

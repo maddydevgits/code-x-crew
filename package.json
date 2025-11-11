@@ -1,0 +1,40 @@
+{
+  "name": "background-verification-system",
+  "version": "1.0.0",
+  "description": "Blockchain-based background verification system with NFC/RFID integration",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "nodemon backend/server.js",
+    "compile": "truffle compile",
+    "migrate": "truffle migrate",
+    "migrate:reset": "truffle migrate --reset",
+    "deploy-contract": "truffle migrate --network ganache",
+    "test": "truffle test"
+  },
+  "keywords": [
+    "blockchain",
+    "verification",
+    "nfc",
+    "certificate"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "mongoose": "^7.5.0",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2",
+    "dotenv": "^16.3.1",
+    "cors": "^2.8.5",
+    "web3": "^4.1.1",
+    "multer": "^1.4.5-lts.1",
+    "crypto": "^1.0.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1",
+    "truffle": "^5.11.5",
+    "@truffle/hdwallet-provider": "^2.1.15"
+  }
+}
+

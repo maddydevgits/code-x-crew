@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - VerifyChain</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        .float-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-indigo-50 via-white to-purple-50 min-h-screen">
+    <!-- Animated Background Elements -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none -z-10">
+        <div class="absolute top-20 left-10 w-72 h-72 bg-purple-300 rounded-full mix-blend-multiply filter blur-xl opacity-20 float-animation"></div>
+        <div class="absolute top-40 right-10 w-72 h-72 bg-indigo-300 rounded-full mix-blend-multiply filter blur-xl opacity-20 float-animation" style="animation-delay: 2s;"></div>
+        <div class="absolute -bottom-8 left-1/2 w-72 h-72 bg-pink-300 rounded-full mix-blend-multiply filter blur-xl opacity-20 float-animation" style="animation-delay: 4s;"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="bg-white/80 backdrop-blur-md shadow-md sticky top-0 z-50 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center space-x-3">
+                    <div class="bg-gradient-to-br from-indigo-600 to-purple-600 p-2 rounded-xl shadow-lg">
+                        <i class="fas fa-shield-alt text-2xl text-white"></i>
+                    </div>
+                    <div>
+                        <span class="text-2xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">VerifyChain</span>
+                        <p class="text-xs text-gray-500 -mt-1">Admin Control Panel</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="dashboard.html" class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium transition-all hover:bg-indigo-50">
+                        <i class="fas fa-home mr-1"></i> Dashboard
+                    </a>
+                    <button id="logoutBtn" class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium transition-all hover:bg-indigo-50">
+                        <i class="fas fa-sign-out-alt mr-1"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="mb-8">
+            <div class="flex items-center justify-between flex-wrap gap-4">
+                <div>
+                    <h1 class="text-4xl sm:text-5xl font-extrabold text-gray-900 mb-2">
+                        Admin <span class="bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">Control Panel</span>
+                    </h1>
+                    <p class="text-lg text-gray-600">Manage users, certificates, and system settings</p>
+                </div>
+                <div class="inline-flex items-center space-x-2 bg-indigo-100 text-indigo-700 px-4 py-2 rounded-full text-sm font-medium">
+                    <i class="fas fa-user-shield"></i>
+                    <span>Administrator</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <div class="group bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg p-6 border border-gray-100 hover:shadow-xl transition-all transform hover:-translate-y-1">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="bg-gradient-to-br from-blue-500 to-cyan-600 p-3 rounded-xl shadow-lg">
+                        <i class="fas fa-users text-xl text-white"></i>
+                    </div>
+                    <i class="fas fa-arrow-up text-green-500 text-sm"></i>
+                </div>
+                <p class="text-sm font-medium text-gray-600 mb-1">Total Users</p>
+                <p id="totalUsers" class="text-3xl font-bold bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent">0</p>
+            </div>
+
+            <div class="group bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg p-6 border border-gray-100 hover:shadow-xl transition-all transform hover:-translate-y-1">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="bg-gradient-to-br from-indigo-500 to-purple-600 p-3 rounded-xl shadow-lg">
+                        <i class="fas fa-certificate text-xl text-white"></i>
+                    </div>
+                    <i class="fas fa-arrow-up text-green-500 text-sm"></i>
+                </div>
+                <p class="text-sm font-medium text-gray-600 mb-1">Total Certificates</p>
+                <p id="totalCertificates" class="text-3xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">0</p>
+            </div>
+
+            <div class="group bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg p-6 border border-gray-100 hover:shadow-xl transition-all transform hover:-translate-y-1">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="bg-gradient-to-br from-green-500 to-emerald-600 p-3 rounded-xl shadow-lg">
+                        <i class="fas fa-check-circle text-xl text-white"></i>
+                    </div>
+                    <i class="fas fa-arrow-up text-green-500 text-sm"></i>
+                </div>
+                <p class="text-sm font-medium text-gray-600 mb-1">Verified</p>
+                <p id="verifiedCount" class="text-3xl font-bold bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent">0</p>
+            </div>
+
+            <div class="group bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg p-6 border border-gray-100 hover:shadow-xl transition-all transform hover:-translate-y-1">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="bg-gradient-to-br from-yellow-500 to-orange-600 p-3 rounded-xl shadow-lg">
+                        <i class="fas fa-clock text-xl text-white"></i>
+                    </div>
+                    <i class="fas fa-arrow-up text-yellow-500 text-sm"></i>
+                </div>
+                <p class="text-sm font-medium text-gray-600 mb-1">Pending</p>
+                <p id="pendingCount" class="text-3xl font-bold bg-gradient-to-r from-yellow-600 to-orange-600 bg-clip-text text-transparent">0</p>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-xl border border-gray-100">
+            <div class="border-b border-gray-200">
+                <nav class="flex -mb-px overflow-x-auto">
+                    <button class="tab-btn active px-6 py-4 text-sm font-semibold text-indigo-600 border-b-2 border-indigo-600 whitespace-nowrap transition-all" data-tab="users">
+                        <i class="fas fa-users mr-2"></i>Users
+                    </button>
+                    <button class="tab-btn px-6 py-4 text-sm font-semibold text-gray-500 hover:text-gray-700 whitespace-nowrap transition-all" data-tab="certificates">
+                        <i class="fas fa-certificate mr-2"></i>Certificates
+                    </button>
+                    <button class="tab-btn px-6 py-4 text-sm font-semibold text-gray-500 hover:text-gray-700 whitespace-nowrap transition-all" data-tab="verifications">
+                        <i class="fas fa-check-double mr-2"></i>Verifications
+                    </button>
+                    <button class="tab-btn px-6 py-4 text-sm font-semibold text-gray-500 hover:text-gray-700 whitespace-nowrap transition-all" data-tab="audit">
+                        <i class="fas fa-history mr-2"></i>Audit Logs
+                    </button>
+                </nav>
+            </div>
+
+            <!-- Tab Content -->
+            <div class="p-6 lg:p-8">
+                <div id="errorMessage" class="hidden bg-red-50 border-l-4 border-red-500 text-red-700 px-4 py-3 rounded-lg mb-4"></div>
+                <div id="successMessage" class="hidden bg-green-50 border-l-4 border-green-500 text-green-700 px-4 py-3 rounded-lg mb-4"></div>
+                
+                <div id="usersTab" class="tab-content">
+                    <div id="usersList" class="space-y-4">
+                        <div class="text-center py-12 text-gray-500">
+                            <i class="fas fa-spinner fa-spin text-4xl mb-4 text-indigo-600"></i>
+                            <p class="text-lg">Loading users...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="certificatesTab" class="tab-content hidden">
+                    <div id="certificatesList" class="space-y-4">
+                        <div class="text-center py-12 text-gray-500">
+                            <i class="fas fa-spinner fa-spin text-4xl mb-4 text-indigo-600"></i>
+                            <p class="text-lg">Loading certificates...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="verificationsTab" class="tab-content hidden">
+                    <div id="verificationsList" class="space-y-4">
+                        <div class="text-center py-12 text-gray-500">
+                            <i class="fas fa-spinner fa-spin text-4xl mb-4 text-indigo-600"></i>
+                            <p class="text-lg">Loading verifications...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="auditTab" class="tab-content hidden">
+                    <div id="auditLogs" class="space-y-4">
+                        <div class="text-center py-12 text-gray-500">
+                            <i class="fas fa-spinner fa-spin text-4xl mb-4 text-indigo-600"></i>
+                            <p class="text-lg">Loading audit logs...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8 mt-12 w-full">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0">
+                <div class="flex items-center space-x-3">
+                    <div class="bg-gradient-to-br from-indigo-600 to-purple-600 p-2 rounded-xl">
+                        <i class="fas fa-shield-alt text-xl text-white"></i>
+                    </div>
+                    <div>
+                        <span class="text-lg font-semibold">VerifyChain</span>
+                        <p class="text-xs text-gray-400">Blockchain Verified</p>
+                    </div>
+                </div>
+                <div class="flex flex-col sm:flex-row items-center space-y-2 sm:space-y-0 sm:space-x-6 text-sm">
+                    <a href="index.html" class="text-gray-300 hover:text-white transition">Home</a>
+                    <a href="dashboard.html" class="text-gray-300 hover:text-white transition">Dashboard</a>
+                    <a href="scan.html" class="text-gray-300 hover:text-white transition">Verify Certificate</a>
+                </div>
+                <p class="text-sm text-gray-400">&copy; 2024 VerifyChain. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/admin.js"></script>
+</body>
+</html>

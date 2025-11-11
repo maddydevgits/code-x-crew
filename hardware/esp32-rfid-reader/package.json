@@ -1,0 +1,30 @@
+{
+  "name": "esp32-rfid-reader",
+  "version": "1.0.0",
+  "description": "ESP32 RFID reader for VerifyChain certificate verification system",
+  "main": "esp32_rfid_reader.ino",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "esp32",
+    "rfid",
+    "rc522",
+    "arduino",
+    "verifychain"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {},
+  "arduino": {
+    "libraries": [
+      "MFRC522",
+      "WiFi",
+      "HTTPClient",
+      "SPI"
+    ],
+    "board": "esp32:esp32:esp32",
+    "port": "auto"
+  }
+}
+

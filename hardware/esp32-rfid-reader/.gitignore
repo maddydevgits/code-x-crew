@@ -1,0 +1,20 @@
+# Arduino IDE
+*.hex
+*.elf
+*.bin
+*.eep
+*.lss
+*.sym
+*.map
+
+# Configuration files with sensitive data
+config.h
+
+# Build directories
+build/
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
